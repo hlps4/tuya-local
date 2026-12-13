@@ -1013,6 +1013,7 @@ of device.
 - Loycco sound machine with nightlight (also sold as Momland nightlight with white noise)
 - Loycco Smart Nursery light
 - Loginovo TV sync backlight
+- LSC Smart Connect Aurora floor lamp
 - LSC Smart Connect CCT + RGB ceiling light
 - LSC Smart Connect CCT+RGB, RGB/IC+CCT/IC, Neon, Party led strips
 - LSC Smart Connect garden spotlights and floor lamp
