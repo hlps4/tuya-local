@@ -1,0 +1,139 @@
+name: Aurora floor lamp
+products:
+  - id: yivl1cgcemaj5czl
+    manufacturer: LSC Smart Connect
+    model: Aurora floor lamp
+entities:
+  - entity: switch
+    dps:
+      - id: 20
+        type: boolean
+        name: switch
+  - entity: light
+    name: Aurora
+    dps:
+      - id: 101
+        type: boolean
+        name: switch
+      - id: 110
+        name: brightness
+        type: integer
+        optional: true
+        range:
+          min: 10
+          max: 1000
+      - id: 104
+        name: effect
+        type: string
+        mapping:
+          - dps_val: "1"
+            value: Red
+          - dps_val: "2"
+            value: Green
+          - dps_val: "3"
+            value: Blue
+          - dps_val: "4"
+            value: Red and green
+          - dps_val: "5"
+            value: Red and blue
+          - dps_val: "6"
+            value: Green and blue
+          - dps_val: "7"
+            value: Red, green and blue 1
+          - dps_val: "8"
+            value: Red, green and blue 2
+  - entity: light
+    name: Ambient
+    dps:
+      - id: 102
+        type: boolean
+        name: switch
+      - id: 24
+        name: rgbhsv
+        type: hex
+        format:
+          - name: h
+            bytes: 2
+            range:
+              min: 0
+              max: 360
+          - name: s
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+          - name: v
+            bytes: 2
+            range:
+              min: 0
+              max: 1000
+      - id: 107
+        name: effect
+        type: string
+        optional: true
+        mapping:
+          - dps_val: "1"
+            value: Iceland
+          - dps_val: "2"
+            value: Sea of clouds
+          - dps_val: "3"
+            value: Firefly night
+          - dps_val: "4"
+            value: Grassland
+          - dps_val: "5"
+            value: Late autumn
+          - dps_val: "6"
+            value: Party
+  - entity: number
+    name: Ambient scene speed
+    category: config
+    icon: "mdi:speedometer"
+    dps:
+      - id: 108
+        type: integer
+        name: value
+        optional: true
+        range:
+          min: 1
+          max: 100
+  - entity: light
+    name: White
+    dps:
+      - id: 103
+        type: boolean
+        name: switch
+      - id: 22
+        name: brightness
+        type: integer
+        range:
+          min: 10
+          max: 1000
+      - id: 23
+        name: color_temp
+        type: integer
+        range:
+          min: 0
+          max: 1000
+        mapping:
+          - target_range:
+              min: 2500
+              max: 6000
+  - entity: time
+    translation_key: timer
+    category: config
+    dps:
+      - id: 26
+        type: integer
+        name: second
+        range:
+          min: 0
+          max: 86399
+  - entity: sensor
+    name: Timer remaining
+    class: duration
+    category: diagnostic
+    dps:
+      - id: 109
+        type: integer
+        name: sensor
+        unit: min
